@@ -1,3 +1,4 @@
+cp MSM8909_UEFI.fd.gz workspace/osprey.img
 #!/bin/bash
 # Expected to be run under Linux
 rm -rf workspace/Build
@@ -14,3 +15,4 @@ GCC5_AARCH64_PREFIX=aarch64-linux-gnu- build -s -n 0 -a AARCH64 -t GCC5 -p MSM89
 cat workspace/Build/MSM8909Pkg/DEBUG_GCC5/FV/MSM8909PKG_UEFI.fd > workspace/bootpayload.bin
 gzip -c < workspace/bootpayload.bin >MSM8909_UEFI.fd.gz
 cat osprey.dtb >>MSM8909_UEFI.fd.gz
+cp MSM8909_UEFI.fd.gz workspace/osprey.img
